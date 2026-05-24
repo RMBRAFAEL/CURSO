@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Esportivo na Prática — RMB Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold2: #E8C96A;
+  --gold3: #8B6914;
+  --black: #080808;
+  --off: #111010;
+  --dark: #181614;
+  --card: #1C1A17;
+  --border: rgba(201,168,76,0.18);
+  --text: #F0EDE6;
+  --muted: #8A8480;
+  --light: #F9F5EC;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(201,168,76,0.04) 79px,rgba(201,168,76,0.04) 80px),repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(201,168,76,0.04) 79px,rgba(201,168,76,0.04) 80px);pointer-events:none;}
+.hero-glow{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(201,168,76,0.12) 0%,transparent 70%);pointer-events:none;}
+
+.topbar{padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;border-bottom:1px solid var(--border);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.18em;color:var(--gold);}
+.topbadge{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.3rem 1rem;}
+
+.hero-body{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5rem 2rem 4rem;position:relative;z-index:2;}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--gold);opacity:.5;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:.92;letter-spacing:.03em;color:var(--text);margin-bottom:.3rem;}
+.hero-title span{color:var(--gold);display:block;}
+.hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.5rem);color:var(--muted);margin:1.5rem 0 3rem;max-width:620px;}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);margin-top:1rem;}
+.stat{padding:1.2rem 2.5rem;text-align:center;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--gold);line-height:1;display:block;}
+.stat-l{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+
+.hero-bottom{padding:1.5rem 3rem;border-top:1px solid var(--border);position:relative;z-index:2;display:flex;justify-content:center;}
+.scroll-hint{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.6rem;}
+.scroll-hint::after{content:'';display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);}
+
+/* ── MANIFESTO ── */
+.manifesto{background:var(--gold);padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.manifesto::before{content:'MARKETING ESPORTIVO NA PRATICA';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:18vw;color:rgba(0,0,0,0.06);white-space:nowrap;pointer-events:none;line-height:1;}
+.manifesto-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;}
+.manifesto-text{font-family:'DM Serif Display',serif;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--black);line-height:1.5;font-weight:400;}
+.manifesto-text strong{font-style:italic;}
+.manifesto-author{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,0.5);margin-top:2rem;}
+
+/* ── SEÇÕES GERAIS ── */
+.section{padding:7rem 3rem;max-width:1200px;margin:0 auto;}
+.section-full{padding:7rem 3rem;}
+.label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,5rem);line-height:.95;letter-spacing:.03em;margin-bottom:1.5rem;}
+.rule{width:50px;height:2px;background:var(--gold);margin-bottom:2.5rem;}
+.body-text{font-size:1rem;font-weight:300;color:rgba(240,237,230,0.7);line-height:1.9;max-width:720px;}
+
+/* ── RAFAEL ── */
+.rafael-wrap{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.rafael-inner{max-width:1200px;margin:0 auto;padding:7rem 3rem;display:grid;grid-template-columns:340px 1fr;gap:5rem;align-items:start;}
+.rafael-card{border:1px solid var(--border);padding:2.5rem;background:rgba(201,168,76,0.03);text-align:center;position:sticky;top:2rem;}
+.avatar{width:90px;height:90px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--black);margin:0 auto 1.2rem;}
+.rafael-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.08em;margin-bottom:.3rem;}
+.rafael-role{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;justify-content:center;}
+.tag{font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid var(--border);color:rgba(201,168,76,0.7);background:rgba(201,168,76,0.05);}
+
+/* ── MERCADO ── */
+.market-bg{background:var(--off);}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem;}
+.market-card{background:var(--dark);padding:2rem 1.5rem;}
+.market-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);line-height:1;}
+.market-l{font-size:.82rem;color:rgba(240,237,230,0.6);margin-top:.4rem;line-height:1.5;}
+.market-s{font-size:.62rem;color:var(--muted);margin-top:.5rem;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ── MÓDULOS ── */
+.modulos-bg{background:var(--dark);}
+.modulo{border:1px solid var(--border);margin-bottom:2px;transition:border-color .3s;}
+.modulo:hover{border-color:rgba(201,168,76,0.5);}
+.modulo-header{display:flex;align-items:center;gap:1.5rem;padding:1.6rem 2rem;cursor:pointer;background:rgba(201,168,76,0.02);}
+.modulo-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);opacity:.3;line-height:1;min-width:60px;}
+.modulo-info{flex:1;}
+.modulo-cat{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;}
+.modulo-nome{font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:500;color:var(--text);}
+.modulo-new{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--black);padding:.15rem .5rem;margin-left:.6rem;vertical-align:middle;}
+.modulo-carga{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.modulo-toggle{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);transition:transform .3s;line-height:1;}
+.modulo-body{display:none;padding:0 2rem 2rem;border-top:1px solid var(--border);}
+.modulo-body.open{display:block;}
+.modulo-intro{font-size:.9rem;font-style:italic;color:rgba(240,237,230,0.5);padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:1.5rem;line-height:1.9;}
+.modulo-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.bloco{border-left:2px solid var(--gold);padding-left:1rem;}
+.bloco-title{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.bloco ul{list-style:none;}
+.bloco li{font-size:.82rem;color:rgba(240,237,230,0.6);padding:.25rem 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.bloco li::before{content:'→ ';color:var(--gold);}
+.case-box{background:rgba(201,168,76,0.04);border:1px solid var(--border);padding:1.2rem 1.5rem;margin-top:1.2rem;}
+.case-title{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.case-box p{font-size:.82rem;color:rgba(240,237,230,0.6);line-height:1.8;}
+
+/* ── VALUATION ESPECIAL ── */
+.val-bg{background:linear-gradient(135deg,var(--black) 0%,#1A1200 100%);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2rem;}
+.prop-card{background:var(--dark);padding:1.4rem;text-align:center;}
+.prop-icon{font-size:1.6rem;margin-bottom:.5rem;}
+.prop-name{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.prop-val{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--text);}
+.prop-sub{font-size:.65rem;color:var(--muted);margin-top:.2rem;}
+.val-table{width:100%;border-collapse:collapse;margin-top:1.5rem;font-size:.82rem;}
+.val-table th{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:.8rem 1rem;text-align:left;border-bottom:2px solid var(--gold);background:rgba(201,168,76,0.06);}
+.val-table td{padding:.7rem 1rem;color:rgba(240,237,230,0.6);border-bottom:1px solid rgba(255,255,255,0.04);}
+.val-table tr:hover td{background:rgba(201,168,76,0.03);color:var(--text);}
+.td-hi{color:var(--gold)!important;font-weight:500;}
+
+/* ── BETTING MODULE ── */
+.betting-bg{background:var(--off);border-top:1px solid var(--border);}
+.alert-box{border:1px solid rgba(201,168,76,0.4);padding:1.2rem 1.5rem;background:rgba(201,168,76,0.05);margin:2rem 0;}
+.alert-label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.alert-box p{font-size:.88rem;color:rgba(240,237,230,0.7);line-height:1.8;}
+.restrict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem;}
+.restrict-card{border:1px solid rgba(200,50,50,0.3);background:rgba(200,50,50,0.04);padding:1rem 1.2rem;}
+.restrict-title{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#E06060;margin-bottom:.4rem;}
+.restrict-card p{font-size:.8rem;color:rgba(240,237,230,0.55);line-height:1.7;}
+.revenue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin-top:1.5rem;}
+.rev-card{background:var(--dark);padding:1.5rem;}
+.rev-n{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);}
+.rev-l{font-size:.75rem;color:rgba(240,237,230,0.55);margin-top:.3rem;line-height:1.5;}
+
+/* ── ALUMNI ── */
+.alumni-bg{background:var(--dark);border-top:1px solid var(--border);}
+.alumni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.alumni-card{border:1px solid var(--border);padding:1.8rem;background:rgba(201,168,76,0.02);}
+.alumni-icon{font-size:1.8rem;margin-bottom:.8rem;}
+.alumni-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:var(--gold);margin-bottom:.6rem;}
+.alumni-text{font-size:.82rem;color:rgba(240,237,230,0.55);line-height:1.8;}
+.career-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);margin-top:2rem;}
+.path-card{background:var(--dark);padding:1.5rem;}
+.path-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:rgba(201,168,76,0.25);line-height:1;margin-bottom:.5rem;}
+.path-title{font-size:.8rem;font-weight:600;color:var(--gold);margin-bottom:.6rem;}
+.path-items{list-style:none;}
+.path-items li{font-size:.75rem;color:var(--muted);padding:.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.path-items li::before{content:'→ ';color:var(--gold);}
+
+/* ── INTERNACIONAL ── */
+.int-section{background:var(--gold);padding:6rem 3rem;text-align:center;}
+.int-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);color:var(--black);letter-spacing:.04em;line-height:.95;margin-bottom:1.2rem;}
+.int-sub{font-family:'DM Serif Display',serif;font-style:italic;color:rgba(0,0,0,0.6);max-width:600px;margin:0 auto 2.5rem;font-size:1.1rem;}
+.int-tags{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:860px;margin:0 auto;}
+.int-tag{background:rgba(0,0,0,0.1);border:1px solid rgba(0,0,0,0.15);padding:.5rem 1.2rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);}
+
+/* ── CERTIFICADOS ── */
+.cert-bg{background:var(--off);}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.cert-card{border:1px solid var(--border);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:transform .3s;}
+.cert-card:hover{transform:translateY(-4px);}
+.cert-card.gold-c{border-color:var(--gold);}
+.cert-card.plat{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.cert-ribbon{position:absolute;top:0;right:0;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem 1rem;font-weight:600;}
+.r-std{background:#5A5A5A;color:var(--text);}
+.r-pro{background:var(--gold);color:var(--black);}
+.r-int{background:linear-gradient(90deg,var(--gold),#FFD980);color:var(--black);}
+.cert-level{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.06em;color:var(--gold);margin-bottom:.3rem;}
+.cert-h{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--text);margin-bottom:1rem;}
+.cert-features{list-style:none;}
+.cert-features li{font-size:.8rem;color:rgba(240,237,230,0.6);padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.cert-features li::before{content:'✓ ';color:var(--gold);}
+
+/* ── PLANOS ── */
+.planos-bg{background:var(--black);}
+.planos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.plano{border:1px solid var(--border);padding:2.2rem;transition:transform .3s;}
+.plano:hover{transform:translateY(-4px);}
+.plano.destaque{border-color:var(--gold);background:rgba(201,168,76,0.04);}
+.plano-badge{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.plano-nome{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.06em;color:var(--text);margin-bottom:.3rem;}
+.plano-preco{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--gold);line-height:1;margin-bottom:.5rem;}
+.plano-parc{font-size:.75rem;color:var(--muted);margin-bottom:1.5rem;}
+.plano-features{list-style:none;border-top:1px solid var(--border);padding-top:1.2rem;}
+.plano-features li{font-size:.8rem;color:rgba(240,237,230,0.6);padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.plano-features li::before{content:'✓ ';color:var(--gold);}
+
+/* ── LINKEDIN / LANÇAMENTO ── */
+.launch-bg{background:var(--dark);border-top:1px solid var(--border);}
+.launch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.launch-card{border:1px solid var(--border);padding:1.8rem;}
+.launch-week{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.launch-title{font-size:1rem;font-weight:500;color:var(--text);margin-bottom:.5rem;}
+.launch-desc{font-size:.8rem;color:var(--muted);line-height:1.7;}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);border-top:2px solid var(--gold);padding:4rem 3rem;text-align:center;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.2em;color:var(--gold);margin-bottom:.4rem;}
+.footer-tag{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;}
+.footer-copy{font-size:.72rem;color:rgba(138,132,128,0.5);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-body>*{animation:fadeUp .8s ease both;}
+.hero-eyebrow{animation-delay:.1s;}
+.hero-title{animation-delay:.25s;}
+.hero-sub{animation-delay:.4s;}
+.hero-stats{animation-delay:.55s;}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  .rafael-inner{grid-template-columns:1fr;}
+  .topbar{padding:1.5rem;}
+  .section{padding:5rem 1.5rem;}
+  .hero-stats{flex-wrap:wrap;}
+  .stat{flex:1 1 100px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <nav class="topbar">
+    <div class="logo">RMB SPORTS</div>
+    <div class="topbadge">Formação Executiva · 2025</div>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-eyebrow">Rafael Monteiro</div>
+    <h1 class="hero-title">Marketing Esportivo<span>Na Prática</span></h1>
+    <p class="hero-sub">O Guia Executivo de Patrocínios, Valuation e Ativações no Futebol Brasileiro</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">14</span><span class="stat-l">Módulos</span></div>
+      <div class="stat"><span class="stat-n">240H</span><span class="stat-l">Carga Horária</span></div>
+      <div class="stat"><span class="stat-n">4</span><span class="stat-l">Certificações</span></div>
+      <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Cases Reais</span></div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="scroll-hint">Role para explorar o curso</div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <p class="manifesto-text">
+      O futebol brasileiro movimenta <strong>R$ 52,9 bilhões por ano</strong>. Toda essa riqueza precisa de profissionais que saibam transformar visibilidade em receita, paixão em patrocínio e estádio em experiência.<br><br>
+      Isso é o que a RMB Sports ensina. <strong>Da negociação ao valuation. Do bastidor ao contrato.</strong>
+    </p>
+    <p class="manifesto-author">Manifesto RMB Sports</p>
+  </div>
+</section>
+
+<!-- RAFAEL -->
+<section class="rafael-wrap">
+  <div class="rafael-inner">
+    <div class="rafael-card fade-in">
+      <div class="avatar">RM</div>
+      <div class="rafael-name">Rafael Monteiro</div>
+      <div class="rafael-role">Fundador · RMB Sports</div>
+      <div class="tags">
+        <span class="tag">Patrocínios</span><span class="tag">Valuation</span><span class="tag">Ativações</span>
+        <span class="tag">Amistosos Internacionais</span><span class="tag">Gestão Esportiva</span>
+        <span class="tag">Negociação Comercial</span><span class="tag">Networking Sul-Americano</span>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="label">Quem Ministra</div>
+      <h2 class="title">Experiência Real,<br>Não Sala de Aula</h2>
+      <div class="rule"></div>
+      <p class="body-text">Rafael Monteiro atuou em negociações comerciais de alto impacto, desenvolvimento de projetos esportivos, ativações de marca, captação de patrocínios e organização de amistosos internacionais. Cada módulo reflete decisões reais tomadas dentro de clubes, federações e eventos internacionais.</p>
+      <div class="alert-box" style="margin-top:2rem;">
+        <div class="alert-label">Proposta de Valor</div>
+        <p>Você aprende com alguém que negociou, vendeu, errou, ajustou e fechou contratos reais no futebol profissional. Nenhum slide substitui isso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section class="section-full market-bg">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="label">O Tamanho do Mercado</div>
+    <h2 class="title">Por que Agora?</h2>
+    <div class="rule"></div>
+    <p class="body-text">O futebol brasileiro vive seu maior momento de profissionalização. Entender as métricas do mercado é o primeiro passo para atuar nele.</p>
+    <div class="market-grid">
+      <div class="market-card"><div class="market-n">R$52,9 BI</div><div class="market-l">Movimentação anual do futebol na economia brasileira</div><div class="market-s">Relatório Setorial</div></div>
+      <div class="market-card"><div class="market-n">0,72%</div><div class="market-l">Do PIB nacional gerado pelo ecossistema do futebol</div><div class="market-s">Relatório Setorial</div></div>
+      <div class="market-card"><div class="market-n">26.584</div><div class="market-l">Média de pagantes por jogo — recorde histórico do Brasileirão</div><div class="market-s">CBF / Rankingcbf</div></div>
+      <div class="market-card"><div class="market-n">61%</div><div class="market-l">Taxa de ocupação dos estádios — convergindo com padrão europeu</div><div class="market-s">Ibope Repucom</div></div>
+      <div class="market-card"><div class="market-n">R$1,3 BI</div><div class="market-l">Investimento dos clubes da Série A em atletas (recorde)</div><div class="market-s">Itaú BBA / Deloitte</div></div>
+      <div class="market-card"><div class="market-n">+46%</div><div class="market-l">Crescimento dos investimentos em atletas em um ano</div><div class="market-s">Pluri Consultoria</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section class="section-full modulos-bg">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="label">Estrutura Completa</div>
+    <h2 class="title">Os 14 Módulos<br>da Formação</h2>
+    <div class="rule"></div>
+    <p class="body-text" style="margin-bottom:2.5rem;">Construídos com base em situações reais. Clique em qualquer módulo para expandir.</p>
+
+    <!-- MÓDULOS 1-4 -->
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">01</div><div class="modulo-info"><div class="modulo-cat">Fundamentos</div><div class="modulo-nome">O Ecossistema Comercial do Futebol</div><div class="modulo-carga">20h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Antes de vender qualquer coisa no futebol, você precisa entender como o dinheiro circula. O profissional que não sabe isso é descartado na primeira reunião."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">Conteúdo Central</div><ul><li>5 fontes de receita dos clubes brasileiros</li><li>Diferença entre Série A, B, C e D: capacidade comercial real</li><li>O papel das SAFs na mudança do mercado</li><li>Federações estaduais x CBF x Conmebol</li><li>Agências esportivas: o que fazem e como cobram</li></ul></div><div class="bloco"><div class="bloco-title">Exercícios Práticos</div><ul><li>Mapeamento do ecossistema de um clube regional</li><li>Comparativo Série A vs Série B — receita e exposição</li><li>Cálculo do potencial comercial de um clube regional</li><li>Simulação de reunião com diretoria de clube</li></ul></div></div>
+    <div class="case-box"><div class="case-title">📌 Case — Clube Nordestino Série A</div><p>4,6M torcedores, 76k sócios, audiência TV de 34M, 4ª maior presença média (36.388/jogo). Como esse ativo vira argumento de patrocínio e gerou contrato de R$ 1,8M pelo peitoral.</p></div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">02</div><div class="modulo-info"><div class="modulo-cat">Captação</div><div class="modulo-nome">Prospecção e Captação de Patrocinadores</div><div class="modulo-carga">18h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Captação é entender o problema da marca, montar uma proposta cirúrgica e criar urgência em 20 minutos. Tudo começa antes do primeiro contato."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">ICP e Pipeline</div><ul><li>ICP (Ideal Client Profile) para marcas esportivas</li><li>Setores com maior propensão a patrocinar</li><li>Como identificar o tomador de decisão</li><li>Timing de abordagem: quando as marcas abrem budget</li><li>A escada do patrocínio: do calção ao naming rights</li></ul></div><div class="bloco"><div class="bloco-title">Scripts Reais</div><ul><li>Cold call para setor financeiro/bancário</li><li>E-mail de prospecção para empresa regional</li><li>Como apresentar sem parecer "pedinte"</li><li>Ancoragem de preço em reuniões comerciais</li><li>Objeção "nosso budget está fechado" — resposta pronta</li></ul></div></div>
+    <div class="case-box"><div class="case-title">📌 Case — Clube Série B do Norte</div><p>58 conquistas, 13º maior clube digital do Brasil, 3ª maior torcida da Série B, 70 jogos na temporada. Como estruturar pacotes do calção (R$60k/mês) ao master (R$500k/mês).</p></div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">03</div><div class="modulo-info"><div class="modulo-cat">Jurídico</div><div class="modulo-nome">Contratos Esportivos: Negociação e Estruturação</div><div class="modulo-carga">16h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"O contrato é onde o handshake vira dinheiro. Profissional que não entende de contrato perde receita por ingenuidade."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">Cláusulas Essenciais</div><ul><li>Objeto, vigência, valor e reajuste</li><li>Exclusividade de categoria de produto</li><li>Cessão de imagem de atletas</li><li>Multa por rescisão antecipada</li><li>Contrato de naming rights</li><li>Contrato de amistoso internacional</li></ul></div><div class="bloco"><div class="bloco-title">Negociação Avançada</div><ul><li>BATNA no futebol profissional</li><li>Técnica do "pacote fechado"</li><li>Quando aceitar permuta vs. dinheiro</li><li>5 armadilhas mais comuns em contratos</li><li>Como renegociar contratos em andamento</li></ul></div></div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">04</div><div class="modulo-info"><div class="modulo-cat">Ativações</div><div class="modulo-nome">Ativações de Marca e Match Day Experience</div><div class="modulo-carga">18h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Ativação não é colocar o logo na camisa. É criar um momento que o torcedor vai lembrar e associar à sua marca por anos."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">7 Tipos de Ativação</div><ul><li>Matchday presencial: execução completa</li><li>Centro de treinamento como ativo comercial</li><li>Ativação itinerante: o modelo do truck de marca</li><li>Viagem com o time: VIP e logística</li><li>Digital patrocinada: reels, stories e lives</li><li>Encontro com atletas como ativo premium</li></ul></div><div class="bloco"><div class="bloco-title">Operação e KPIs</div><ul><li>Checklist de ativação presencial (40 itens)</li><li>Métricas de sucesso por tipo de ativação</li><li>Relatório pós-ativação para o patrocinador</li><li>Gestão de fornecedores para grandes ativações</li><li>A jornada do torcedor: todos os pontos de contato</li></ul></div></div>
+    <div class="case-box"><div class="case-title">📌 Case — Interiorização e Bahia Day Internacional</div><p>Caminhão itinerante em 7 cidades (7h de evento, ativações de patrocinadores). Bahia Day em Manchester e Nova York: 6M de impressões, 4,3M de contas alcançadas, 464k curtidas, 111k visualizações na live.</p></div></div></div>
+
+    <!-- MÓDULOS 5-8 colapsados por padrão, mesma estrutura -->
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">05</div><div class="modulo-info"><div class="modulo-cat">Digital</div><div class="modulo-nome">Marketing Digital Esportivo</div><div class="modulo-carga">16h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Clube sem digital não existe para o patrocinador. Mas digital sem estratégia comercial é entretenimento gratuito."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">Estratégia Digital</div><ul><li>Arquitetura de conteúdo: Instagram, TikTok, YouTube, X</li><li>Canal oficial no YouTube: monetizar e vender espaços</li><li>Métricas que importam para o patrocinador</li><li>Fan Tokens e colecionáveis digitais</li><li>Ranking digital dos clubes brasileiros</li></ul></div><div class="bloco"><div class="bloco-title">Conteúdo Comercial</div><ul><li>Post patrocinado que engaja sem irritar</li><li>Briefing de conteúdo digital para patrocinador</li><li>Calendário editorial com múltiplos patrocinadores</li><li>Relatório mensal de redes sociais para patrocinador</li></ul></div></div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">06</div><div class="modulo-info"><div class="modulo-cat">Gestão</div><div class="modulo-nome">Gestão Comercial de Clubes e Federações</div><div class="modulo-carga">16h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-cols"><div class="bloco"><div class="bloco-title">Estrutura Interna</div><ul><li>Departamento comercial de clube profissional</li><li>SAF: como a mudança jurídica muda o negócio</li><li>City Football Group como benchmark de gestão</li><li>Programa de sócio-torcedor como motor de receita</li><li>Gestão de licenciamento de produtos oficiais</li></ul></div><div class="bloco"><div class="bloco-title">Federações e Competições</div><ul><li>Como federações estaduais geram receita</li><li>CBF, Conmebol, FIFA: hierarquia comercial</li><li>Copa Verde, Copa do Nordeste, Copa do Brasil</li><li>Copa Libertadores: impacto comercial continental</li></ul></div></div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">07</div><div class="modulo-info"><div class="modulo-cat">Valuation</div><div class="modulo-nome">O Uniforme como Ativo de Mídia</div><div class="modulo-carga">16h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Cada centímetro do uniforme tem um valor de exposição diferente. Aprenda a calcular, argumentar e vender cada propriedade."</div>
+    <div class="prop-grid">
+      <div class="prop-card"><div class="prop-icon">👕</div><div class="prop-name">Master (Frente)</div><div class="prop-val">R$800k–R$10M+</div><div class="prop-sub">Série A</div></div>
+      <div class="prop-card"><div class="prop-icon">👔</div><div class="prop-name">Peitoral</div><div class="prop-val">R$600k–R$2,5M</div><div class="prop-sub">Alta vis. câmera</div></div>
+      <div class="prop-card"><div class="prop-icon">🔙</div><div class="prop-name">Costas</div><div class="prop-val">R$400k–R$1,5M</div><div class="prop-sub">Cobranças de falta</div></div>
+      <div class="prop-card"><div class="prop-icon">💪</div><div class="prop-name">Mangas</div><div class="prop-val">R$300k–R$1,2M</div><div class="prop-sub">Ambas as mangas</div></div>
+      <div class="prop-card"><div class="prop-icon">🩳</div><div class="prop-name">Calção</div><div class="prop-val">R$200k–R$800k</div><div class="prop-sub">Visível em câmera</div></div>
+      <div class="prop-card"><div class="prop-icon">🎽</div><div class="prop-name">Omoplata</div><div class="prop-val">R$250k–R$900k</div><div class="prop-sub">Visibilidade campo</div></div>
+    </div></div></div>
+
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">08</div><div class="modulo-info"><div class="modulo-cat">Atletas</div><div class="modulo-nome">Marketing de Atletas e Gestão de Imagem</div><div class="modulo-carga">14h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-cols"><div class="bloco"><div class="bloco-title">Direitos de Imagem</div><ul><li>Cessão de imagem individual vs. coletiva</li><li>Contrato de uso coletivo em campanhas</li><li>Permissão para brindes e souvenires</li><li>Como o clube intermedia marca e jogadores</li></ul></div><div class="bloco"><div class="bloco-title">Marca Pessoal</div><ul><li>Como atletas constroem autoridade digital</li><li>Parcerias com marcas regionais e nacionais</li><li>O papel do manager na gestão comercial</li><li>Influência de ex-atletas em projetos de marketing</li></ul></div></div></div></div>
+
+    <!-- VALUATION ESPECIAL -->
+    <div class="modulo" style="border-color:var(--gold)">
+      <div class="modulo-header" onclick="tog(this)" style="background:rgba(201,168,76,0.04)">
+        <div class="modulo-num" style="opacity:1">09</div>
+        <div class="modulo-info"><div class="modulo-cat">Módulo Especial</div><div class="modulo-nome">Valuation e Exposição de Marcas — Metodologia Profissional</div><div class="modulo-carga">20h · Avançado</div></div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <div class="modulo-intro">"O profissional que prova o ROI em números concretos é o que fecha o contrato — e o que renova."</div>
+        <table class="val-table">
+          <thead><tr><th>Propriedade</th><th>Métrica Base</th><th>Multiplicador</th><th>Referência</th></tr></thead>
+          <tbody>
+            <tr><td>Frente de camisa (TV)</td><td>Segundos expostos/partida</td><td>CPM audiência TV × partidas</td><td class="td-hi">Por partida e temporada</td></tr>
+            <tr><td>Backdrop de coletiva</td><td>Aparições em fotos/vídeos</td><td>Alcance mídia espontânea × CPE</td><td class="td-hi">Equivalência publicitária</td></tr>
+            <tr><td>Post patrocinado (redes)</td><td>Impressões + engajamento</td><td>CPM das redes do clube</td><td class="td-hi">Ibope Repucom methodology</td></tr>
+            <tr><td>Painel de LED</td><td>Minutos × audiência/jogo</td><td>GRP esportivo</td><td class="td-hi">4 min/jogo × temporada</td></tr>
+            <tr><td>Ativação VIP</td><td>Impactados × perfil de renda</td><td>Custo evento equiv. B2B</td><td class="td-hi">Alta conversão comercial</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AMISTOSOS -->
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">10</div><div class="modulo-info"><div class="modulo-cat">Exclusivo</div><div class="modulo-nome">Amistosos e Eventos Internacionais</div><div class="modulo-carga">20h · Exclusivo RMB</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"Este módulo existe porque Rafael Monteiro fez isso na vida real. Do zero."</div>
+    <div class="modulo-cols">
+      <div class="bloco"><div class="bloco-title">Negociação e Contrato</div><ul><li>Como abordar clube estrangeiro</li><li>Fee de participação: como calcular</li><li>9 cláusulas críticas do contrato</li><li>Gestão de riscos e plano B</li></ul></div>
+      <div class="bloco"><div class="bloco-title">Logística e Mídia</div><ul><li>Transporte de delegação internacional</li><li>Transmissão e credenciamento de mídia</li><li>Protocolo diplomático com clubes estrangeiros</li><li>Clipping e monitoramento de mídia espontânea</li></ul></div>
+      <div class="bloco"><div class="bloco-title">Monetização</div><ul><li>Naming rights do torneio</li><li>Cotas de patrocínio específicas do evento</li><li>Camarotes VIP e hospitality</li><li>Bilheteria estratificada: popular ao platinum</li></ul></div>
+    </div></div></div>
+
+    <!-- MÓDULO 11 -->
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">11</div><div class="modulo-info"><div class="modulo-cat">Networking</div><div class="modulo-nome">Networking Estratégico e Posicionamento</div><div class="modulo-carga">14h · Executivo</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-cols"><div class="bloco"><div class="bloco-title">Construção de Rede</div><ul><li>Como entrar no mercado sem experiência anterior</li><li>LinkedIn para profissionais do futebol</li><li>Networking sul-americano: diferenças culturais</li><li>Como se tornar referência num nicho específico</li></ul></div><div class="bloco"><div class="bloco-title">Posicionamento</div><ul><li>Portfólio profissional de marketing esportivo</li><li>Projetos pro-bono estratégicos para construir cases</li><li>Precificação de serviços de consultoria</li><li>Como montar uma agência esportiva do zero</li></ul></div></div></div></div>
+
+    <!-- MÓDULO 12 -->
+    <div class="modulo"><div class="modulo-header" onclick="tog(this)"><div class="modulo-num">12</div><div class="modulo-info"><div class="modulo-cat">Projeto Final</div><div class="modulo-nome">Projeto Integrador: Plano Comercial Completo</div><div class="modulo-carga">20h · Projeto Real</div></div><div class="modulo-toggle">+</div></div>
+    <div class="modulo-body"><div class="modulo-intro">"O projeto final é o seu primeiro trabalho real. Entra no portfólio."</div>
+    <div class="modulo-cols"><div class="bloco"><div class="bloco-title">Entregáveis</div><ul><li>Media Kit completo (mín. 20 páginas)</li><li>Valuation de 5 propriedades comerciais</li><li>Proposta de patrocínio para 1 marca específica</li><li>Plano de ativação com cronograma e orçamento</li><li>Relatório de retorno projetado para 12 meses</li><li>Apresentação executiva de 15 min para banca</li></ul></div><div class="bloco"><div class="bloco-title">Avaliação da Banca</div><ul><li>Profundidade da pesquisa de mercado</li><li>Consistência dos dados de valuation</li><li>Qualidade da proposta comercial</li><li>Viabilidade real do plano de ativação</li><li>Capacidade de argumentação e venda</li></ul></div></div></div></div>
+
+    <!-- MÓDULO 13 BETTING NOVO -->
+    <div class="modulo" style="border-color:rgba(201,168,76,0.5)">
+      <div class="modulo-header" onclick="tog(this)">
+        <div class="modulo-num">13</div>
+        <div class="modulo-info">
+          <div class="modulo-cat">Novo · Mercado Atual</div>
+          <div class="modulo-nome">Apostas Esportivas e Betting no Futebol <span class="modulo-new">NOVO</span></div>
+          <div class="modulo-carga">20h · Executivo</div>
+        </div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <div class="modulo-intro">"Bettings são hoje o maior segmento de patrocínio no futebol brasileiro por volume de contratos. Nenhum profissional pode ignorar esse mercado."</div>
+        <div class="alert-box"><div class="alert-label">Por que esse módulo é indispensável</div><p>Betano, Superbet, Esportes da Sorte, Viva Sorte — estão na camisa de praticamente todos os clubes da Série A e B. Mas bettings compram patrocínio com lógica diferente: elas medem CAC, não alcance. O profissional que não entende isso não fecha — e não renova.</p></div>
+        <div class="modulo-cols">
+          <div class="bloco"><div class="bloco-title">Lei 14.790/2023</div><ul><li>Regulamentação das apostas esportivas no Brasil</li><li>SPA: órgão regulador federal</li><li>Licença obrigatória para patrocinar uniformes</li><li>O que verificar antes de fechar qualquer contrato</li></ul></div>
+          <div class="bloco"><div class="bloco-title">Modelo de Negócio</div><ul><li>Por que bettings compram patrocínio (CAC, não alcance)</li><li>Revenue Share: como funcionar e negociar</li><li>Integração com programa de sócios</li><li>Scripts de prospecção específicos para bettings</li></ul></div>
+        </div>
+        <div class="restrict-grid">
+          <div class="restrict-card"><div class="restrict-title">Proibido por lei</div><p>Publicidade direcionada a menores. Patrocínio de categorias de base. Associação com solução financeira.</p></div>
+          <div class="restrict-card"><div class="restrict-title">Verificar antes</div><p>Empresa tem licença SPA? Sem licença, contrato pode ser cancelado pela CBF.</p></div>
+          <div class="restrict-card"><div class="restrict-title">Diferencial da proposta</div><p>Adicione: % da torcida acima de 18 anos, plataforma digital do clube, modelo de revenue share.</p></div>
+        </div>
+        <div class="case-box" style="margin-top:1.2rem;"><div class="case-title">📌 Cases para Analisar</div><p>Betano em clube nordestino Série A · Esportes da Sorte em clube do CFG · Superbet com modelo de revenue share · Viva Sorte em clube da Série B — estrutura e lógica de cada contrato.</p></div>
+      </div>
+    </div>
+
+    <!-- MÓDULO 14 ALUMNI NOVO -->
+    <div class="modulo" style="border-color:rgba(201,168,76,0.5)">
+      <div class="modulo-header" onclick="tog(this)">
+        <div class="modulo-num">14</div>
+        <div class="modulo-info">
+          <div class="modulo-cat">Novo · Carreira</div>
+          <div class="modulo-nome">Comunidade, Alumni e Carreira de Longo Prazo <span class="modulo-new">NOVO</span></div>
+          <div class="modulo-carga">16h · Executivo</div>
+        </div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <div class="modulo-intro">"A formação não termina no certificado. Termina quando o aluno aplica o conteúdo, gera resultado e se torna parte de uma rede profissional ativa."</div>
+        <div class="career-path">
+          <div class="path-card"><div class="path-num">01</div><div class="path-title">Clube</div><div class="path-items"><li>Ano 2: gerente comercial</li><li>Ano 5: diretor comercial</li></div></div>
+          <div class="path-card"><div class="path-num">02</div><div class="path-title">Agência</div><div class="path-items"><li>Ano 2: primeiro cliente próprio</li><li>Ano 5: 3–5 clientes recorrentes</li></div></div>
+          <div class="path-card"><div class="path-num">03</div><div class="path-title">Consultoria</div><div class="path-items"><li>Ano 2: retainer com 2 clientes</li><li>Ano 5: especialista reconhecido</li></div></div>
+          <div class="path-card"><div class="path-num">04</div><div class="path-title">Educação</div><div class="path-items"><li>Ano 2: 50k seguidores no nicho</li><li>Ano 5: própria formação</li></div></div>
+        </div>
+        <div class="alumni-grid" style="margin-top:1.5rem;">
+          <div class="alumni-card"><div class="alumni-icon">💬</div><div class="alumni-title">Grupo Alumni</div><div class="alumni-text">WhatsApp exclusivo com vagas em primeira mão, oportunidades de parceria e dúvidas respondidas por Rafael.</div></div>
+          <div class="alumni-card"><div class="alumni-icon">📅</div><div class="alumni-title">Encontros Mensais</div><div class="alumni-text">1 hora ao vivo por mês. Rafael traz case novo. Alumni apresentam projetos. Rede ativa de indicações.</div></div>
+          <div class="alumni-card"><div class="alumni-icon">💰</div><div class="alumni-title">Indicação 15%</div><div class="alumni-text">Alumni que indicam novos alunos recebem 15% da matrícula. Sem limite de indicações.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA INTERNACIONAL -->
+<section class="int-section">
+  <h2 class="int-title">Experiência Internacional<br>RMB Sports</h2>
+  <p class="int-sub">Alunos selecionados participam de amistosos internacionais reais — com acesso a bastidores, credencial de staff e certificado bilíngue.</p>
+  <div class="int-tags">
+    <span class="int-tag">Amistoso Internacional Real</span>
+    <span class="int-tag">Bastidores da Operação</span>
+    <span class="int-tag">Networking Internacional</span>
+    <span class="int-tag">Acesso VIP Delegações</span>
+    <span class="int-tag">Certificado PT/EN</span>
+    <span class="int-tag">Credencial de Staff</span>
+    <span class="int-tag">Case Real no Portfólio</span>
+    <span class="int-tag">Menção LinkedIn RMB</span>
+  </div>
+</section>
+
+<!-- CERTIFICADOS -->
+<section class="section-full cert-bg">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="label">Reconhecimento Profissional</div>
+    <h2 class="title">4 Categorias<br>de Certificação</h2>
+    <div class="rule"></div>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-ribbon r-std">Standard</div><div class="cert-level">Certificado</div><div class="cert-h">Standard</div><ul class="cert-features"><li>120 horas</li><li>Assinatura RMB Sports</li><li>QR Code de autenticação</li><li>Digital e impresso</li><li>Horas complementares</li></ul></div>
+      <div class="cert-card gold-c"><div class="cert-ribbon r-pro">Profissional</div><div class="cert-level">Certificado</div><div class="cert-h">Profissional</div><ul class="cert-features"><li>180 horas</li><li>Projeto final avaliado pela banca</li><li>Selo de Aprovação Executiva</li><li>Acesso à rede de alumni</li><li>Indicação para vagas</li></ul></div>
+      <div class="cert-card plat"><div class="cert-ribbon r-int">Internacional</div><div class="cert-level">Certificado</div><div class="cert-h">Internacional</div><ul class="cert-features"><li>240 horas</li><li>Participação em evento real</li><li>Bilíngue PT/EN</li><li>Credencial de staff RMB</li><li>Portfólio internacional</li><li>Menção LinkedIn RMB Sports</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section-full planos-bg">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="label">Investimento</div>
+    <h2 class="title">Escolha<br>seu Plano</h2>
+    <div class="rule"></div>
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="plano-badge">Essencial</div>
+        <div class="plano-nome">Material Completo</div>
+        <div class="plano-preco">R$497</div>
+        <div class="plano-parc">ou 10× de R$49,70</div>
+        <ul class="plano-features"><li>14 módulos em vídeo gravado</li><li>Apostila PDF premium</li><li>Planilhas executivas completas</li><li>Templates, scripts e modelos</li><li>Certificado Standard</li><li>Acesso por 12 meses</li></ul>
+      </div>
+      <div class="plano destaque">
+        <div class="plano-badge">Mais Escolhido</div>
+        <div class="plano-nome">Mentoria em Grupo</div>
+        <div class="plano-preco">R$797</div>
+        <div class="plano-parc">ou 10× de R$79,70</div>
+        <ul class="plano-features"><li>Tudo do Essencial</li><li>4 encontros ao vivo (2h cada)</li><li>Correção do projeto final por Rafael</li><li>Grupo alumni no WhatsApp</li><li>Certificado Profissional (180h)</li><li>Carta de recomendação</li></ul>
+      </div>
+      <div class="plano">
+        <div class="plano-badge">Premium</div>
+        <div class="plano-nome">Internacional</div>
+        <div class="plano-preco">R$1.497</div>
+        <div class="plano-parc">ou 10× de R$149,70</div>
+        <ul class="plano-features"><li>Tudo da Mentoria</li><li>Vaga em evento internacional real</li><li>Certificado bilíngue PT/EN</li><li>Credencial de staff RMB Sports</li><li>Case internacional no portfólio</li><li>Acesso vitalício ao material</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANÇAMENTO -->
+<section class="section-full launch-bg">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="label">Estratégia de Lançamento</div>
+    <h2 class="title">6 Vídeos + Lançamento<br>em 5 Semanas</h2>
+    <div class="rule"></div>
+    <p class="body-text" style="margin-bottom:2.5rem;">6 semanas de conteúdo puro antes de qualquer menção ao curso. O vídeo 7 é o lançamento oficial.</p>
+    <div class="launch-grid">
+      <div class="launch-card"><div class="launch-week">Semana 1</div><div class="launch-title">A camisa como outdoor</div><div class="launch-desc">Hierarquia de propriedades com valores reais. Conteúdo de referência que gera salvamentos.</div></div>
+      <div class="launch-card"><div class="launch-week">Semana 2A</div><div class="launch-title">O cálculo do EMV</div><div class="launch-desc">Como o preço de uma cota é calculado na prática. Metodologia real com exemplo ao vivo.</div></div>
+      <div class="launch-card"><div class="launch-week">Semana 2B</div><div class="launch-title">Por que perdem a renovação</div><div class="launch-desc">O problema que todo profissional reconhece. A solução que poucos aplicam. Gera comentários.</div></div>
+      <div class="launch-card"><div class="launch-week">Semana 3A</div><div class="launch-title">Os 6 degraus do patrocínio</div><div class="launch-desc">Do fornecedor ao naming rights. Formato de lista: alta retenção e comentários de autodiagnóstico.</div></div>
+      <div class="launch-card"><div class="launch-week">Semana 3B</div><div class="launch-title">R$500k na Série B</div><div class="launch-desc">Case real com números específicos. Prova de autoridade que profissionais compartilham entre si.</div></div>
+      <div class="launch-card"><div class="launch-week">Semana 4</div><div class="launch-title">Amistoso internacional</div><div class="launch-desc">Bastidor real. Insinuação velada de que algo vem por aí. "Em breve mostro de forma estruturada."</div></div>
+      <div class="launch-card" style="border-color:var(--gold);background:rgba(201,168,76,0.04)"><div class="launch-week" style="color:var(--gold)">Semana 5</div><div class="launch-title" style="color:var(--text)">Lançamento oficial do curso</div><div class="launch-desc">Vídeo de 8–12 min no YouTube + trailer para IG/TT. Carrinho abre. Audiência já aquecida há 4 semanas.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">RMB SPORTS</div>
+  <div class="footer-tag">Formação Executiva em Marketing Esportivo</div>
+  <p style="font-size:.85rem;color:rgba(240,237,230,0.4);max-width:500px;margin:0 auto 1.5rem;line-height:1.8;font-style:italic;">"Do bastidor ao contrato. Da paixão ao profissional."</p>
+  <div class="footer-copy">© 2025 RMB Sports · Formação Executiva em Marketing Esportivo na Prática · Todos os direitos reservados</div>
+</footer>
+
+<script>
+function tog(header){
+  var body=header.nextElementSibling;
+  var t=header.querySelector('.modulo-toggle');
+  var open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  t.textContent=open?'+':'−';
+  t.style.transform=open?'rotate(0deg)':'rotate(180deg)';
+}
+
+// Scroll fade-in
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>
